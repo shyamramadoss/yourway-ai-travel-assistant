@@ -1,0 +1,467 @@
+[
+  {
+    "id": "kabini-river-courtyard",
+    "name": "Kabini River Courtyard",
+    "destination": "Kabini",
+    "driveTimeHours": 4.2,
+    "distanceKm": 215,
+    "priceTier": "premium",
+    "nightlyEstimate": "₹12,500",
+    "vibes": ["Wildlife", "Nature & Estates"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Flat lawn bungalows beside calm backwaters with gated toddler pool.",
+    "photos": [
+      "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "14 mins to HD Kote Clinic",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "airbnbUrl": "https://www.airbnb.co.in",
+      "whatsappNumber": "919800000001"
+    }
+  },
+  {
+    "id": "kabini-meadows-pure-veg",
+    "name": "Banyan Meadows Retreat",
+    "destination": "Kabini",
+    "driveTimeHours": 4.0,
+    "distanceKm": 205,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹7,800",
+    "vibes": ["Wildlife", "Nature & Estates"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "All-ground-floor courtyard cottages with a dedicated pure-vegetarian kitchen.",
+    "photos": [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Shallow section",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "18 mins to Antharasanthe PHC",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "whatsappNumber": "919800000002"
+    }
+  },
+  {
+    "id": "nandi-foothills-pavilion",
+    "name": "Cedar & Lawn Pavilion",
+    "destination": "Nandi Foothills",
+    "driveTimeHours": 1.6,
+    "distanceKm": 62,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹6,900",
+    "vibes": ["Nature & Estates", "Heritage"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Zero-ghat highway drive to sunlit ground-level suites and wide stroller lawns.",
+    "photos": [
+      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "10 mins to Chikkaballapur Hospital",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Site Visit & Google Maps",
+      "verifiedMonthYear": "Dec 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "airbnbUrl": "https://www.airbnb.co.in"
+    }
+  },
+  {
+    "id": "mysuru-heritage-house",
+    "name": "Devaraja Courtyard House",
+    "destination": "Mysuru",
+    "driveTimeHours": 2.8,
+    "distanceKm": 145,
+    "priceTier": "budget",
+    "nightlyEstimate": "₹4,400",
+    "vibes": ["Heritage"],
+    "idealFor": ["kids", "teens", "elders"],
+    "summary": "Restored heritage home off the Bengaluru–Mysuru Expressway with zero ghats.",
+    "photos": [
+      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "No pool",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "6 mins to Columbia Asia Mysuru",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Property Call & Maps Street View",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "airbnbUrl": "https://www.airbnb.co.in",
+      "whatsappNumber": "919800000004"
+    }
+  },
+  {
+    "id": "mysuru-garden-villa",
+    "name": "Brindavan Garden Villa",
+    "destination": "Mysuru",
+    "driveTimeHours": 2.9,
+    "distanceKm": 152,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹7,200",
+    "vibes": ["Heritage", "Nature & Estates"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Gated family villa with lift access, fenced plunge pool, and home-style veg meals.",
+    "photos": [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Lift to all floors",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "8 mins to Manipal Hospital Mysuru",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "airbnbUrl": "https://www.airbnb.co.in",
+      "whatsappNumber": "919800000005"
+    }
+  },
+  {
+    "id": "pondicherry-serenity-house",
+    "name": "Auroville Linen House",
+    "destination": "Pondicherry",
+    "driveTimeHours": 5.8,
+    "distanceKm": 310,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹8,400",
+    "vibes": ["Calm Beach", "Heritage"],
+    "idealFor": ["toddlers", "kids", "teens", "elders"],
+    "summary": "Smooth highway to quiet beach-side courtyards with shaded kids' splash pool.",
+    "photos": [
+      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "11 mins to East Coast Hospital",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "airbnbUrl": "https://www.airbnb.co.in"
+    }
+  },
+  {
+    "id": "pondicherry-white-town-suites",
+    "name": "Rue Suffren Family Suites",
+    "destination": "Pondicherry",
+    "driveTimeHours": 6.0,
+    "distanceKm": 315,
+    "priceTier": "premium",
+    "nightlyEstimate": "₹11,900",
+    "vibes": ["Calm Beach", "Heritage"],
+    "idealFor": ["kids", "teens", "elders"],
+    "summary": "Boutique colonial residence in White Town with full-floor elevator and walk-to-promenade ease.",
+    "photos": [
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Shallow section",
+      "stairsAndLift": "Lift to all floors",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "7 mins to Indira Gandhi Hospital",
+      "kitchenFood": "Mixed"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Oct 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "whatsappNumber": "919800000007"
+    }
+  },
+  {
+    "id": "coorg-kushalnagar-estate",
+    "name": "Kaveri Edge Coffee Estate",
+    "destination": "Coorg",
+    "driveTimeHours": 4.8,
+    "distanceKm": 235,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹8,900",
+    "vibes": ["Nature & Estates"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Positioned in lower Kushalnagar to avoid steep Madikeri hairpin bends.",
+    "photos": [
+      "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Moderate curves",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "12 mins to Kushalnagar Hospital",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "whatsappNumber": "919800000008"
+    }
+  },
+  {
+    "id": "coorg-madikeri-canopy",
+    "name": "Misty Ridge Estate",
+    "destination": "Coorg",
+    "driveTimeHours": 5.5,
+    "distanceKm": 265,
+    "priceTier": "premium",
+    "nightlyEstimate": "₹14,200",
+    "vibes": ["Nature & Estates"],
+    "idealFor": ["kids", "teens"],
+    "summary": "Elevated hillside estate with sweeping coffee valley views and infinity pool.",
+    "photos": [
+      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Unfenced",
+      "stairsAndLift": "Stairs required",
+      "ghatRoads": "Heavy ghats",
+      "lastMileRoad": "Unpaved stretch",
+      "nearestMedical": "22 mins to Madikeri District Hospital",
+      "kitchenFood": "Mixed"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Oct 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "airbnbUrl": "https://www.airbnb.co.in"
+    }
+  },
+  {
+    "id": "chikmagalur-silver-oak",
+    "name": "Silver Oak Planter's Home",
+    "destination": "Chikmagalur",
+    "driveTimeHours": 4.9,
+    "distanceKm": 245,
+    "priceTier": "budget",
+    "nightlyEstimate": "₹4,800",
+    "vibes": ["Nature & Estates"],
+    "idealFor": ["kids", "teens", "elders"],
+    "summary": "Quiet lower-elevation coffee homestay with home-cooked Malnad pure-veg meals.",
+    "photos": [
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "No pool",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Moderate curves",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "15 mins to Chikmagalur Govt Hospital",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "whatsappNumber": "919800000010",
+      "airbnbUrl": "https://www.airbnb.co.in"
+    }
+  },
+  {
+    "id": "chikmagalur-mullayanagiri-lodge",
+    "name": "Cloudline Ridge Cottages",
+    "destination": "Chikmagalur",
+    "driveTimeHours": 5.4,
+    "distanceKm": 260,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹9,100",
+    "vibes": ["Nature & Estates"],
+    "idealFor": ["teens"],
+    "summary": "Scenic peak-side wooden cabins best suited for older kids and adventure families.",
+    "photos": [
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Unfenced",
+      "stairsAndLift": "Stairs required",
+      "ghatRoads": "Heavy ghats",
+      "lastMileRoad": "Unpaved stretch",
+      "nearestMedical": "35 mins to Chikmagalur Town Clinic",
+      "kitchenFood": "Mixed"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Oct 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com"
+    }
+  },
+  {
+    "id": "wayanad-sultan-bathery-farm",
+    "name": "Pepper & Stream Farmstay",
+    "destination": "Wayanad",
+    "driveTimeHours": 6.2,
+    "distanceKm": 280,
+    "priceTier": "budget",
+    "nightlyEstimate": "₹4,600",
+    "vibes": ["Nature & Estates", "Wildlife"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Level orchard grounds near Sultan Bathery with shallow kids' pool and paved entry.",
+    "photos": [
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Shallow section",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Moderate curves",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "12 mins to Sultan Bathery Hospital",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "whatsappNumber": "919800000012"
+    }
+  },
+  {
+    "id": "sakleshpur-flat-estate",
+    "name": "Green Valley Veranda",
+    "destination": "Hassan Plains",
+    "driveTimeHours": 3.4,
+    "distanceKm": 190,
+    "priceTier": "budget",
+    "nightlyEstimate": "₹4,900",
+    "vibes": ["Nature & Estates", "Heritage"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Before the ghat climb begins — flat NH75 access, wide verandas, pure-veg dining.",
+    "photos": [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "14 mins to Hassan Medical Center",
+      "kitchenFood": "Pure veg"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Dec 2026"
+    },
+    "outboundLinks": {
+      "airbnbUrl": "https://www.airbnb.co.in",
+      "whatsappNumber": "919800000013"
+    }
+  },
+  {
+    "id": "mahabalipuram-bay-cottage",
+    "name": "Bayfront Courtyard Suites",
+    "destination": "Pondicherry Coast",
+    "driveTimeHours": 5.6,
+    "distanceKm": 325,
+    "priceTier": "premium",
+    "nightlyEstimate": "₹13,500",
+    "vibes": ["Calm Beach"],
+    "idealFor": ["toddlers", "kids", "elders"],
+    "summary": "Gentle beach access, shaded fenced kids' pool, and step-free ground suites.",
+    "photos": [
+      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Fenced",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "13 mins to Chettinad Health City",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com",
+      "whatsappNumber": "919800000014"
+    }
+  },
+  {
+    "id": "bandipur-safari-veranda",
+    "name": "Savanna Edge Lodge",
+    "destination": "Kabini",
+    "driveTimeHours": 4.5,
+    "distanceKm": 225,
+    "priceTier": "mid",
+    "nightlyEstimate": "₹9,500",
+    "vibes": ["Wildlife"],
+    "idealFor": ["kids", "teens", "elders"],
+    "summary": "Quiet buffer-zone lodge with step-free pathways and early-morning safari desk.",
+    "photos": [
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "suitability": {
+      "poolSafety": "Shallow section",
+      "stairsAndLift": "Ground floor",
+      "ghatRoads": "Flat highway",
+      "lastMileRoad": "Paved & lit",
+      "nearestMedical": "16 mins to Gundlupet Hospital",
+      "kitchenFood": "Separate veg kitchen"
+    },
+    "verification": {
+      "source": "Property Call & Google Maps",
+      "verifiedMonthYear": "Nov 2026"
+    },
+    "outboundLinks": {
+      "bookingComUrl": "https://www.booking.com"
+    }
+  }
+]
