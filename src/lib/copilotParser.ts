@@ -37,6 +37,30 @@ function parseTotalBudgetInr(lower: string): number | null {
   return null;
 }
 
+const MONTH_PATTERNS: Array<{ match: RegExp; month: number; name: string }> = [
+  { match: /\b(january|jan)\b/i, month: 1, name: 'January' },
+  { match: /\b(february|feb)\b/i, month: 2, name: 'February' },
+  { match: /\b(march|mar)\b/i, month: 3, name: 'March' },
+  { match: /\b(april|apr)\b/i, month: 4, name: 'April' },
+  { match: /\bmay\b/i, month: 5, name: 'May' },
+  { match: /\b(june|jun)\b/i, month: 6, name: 'June' },
+  { match: /\b(july|jul)\b/i, month: 7, name: 'July' },
+  { match: /\b(august|aug)\b/i, month: 8, name: 'August' },
+  { match: /\b(september|sept|sep)\b/i, month: 9, name: 'September' },
+  { match: /\b(october|oct)\b/i, month: 10, name: 'October' },
+  { match: /\b(november|nov)\b/i, month: 11, name: 'November' },
+  { match: /\b(december|dec)\b/i, month: 12, name: 'December' },
+];
+
+function parseTravelMonth(query: string): { month: number; name: string } | null {
+  for (const entry of MONTH_PATTERNS) {
+    if (entry.match.test(query)) {
+      return { month: entry.month, name: entry.name };
+    }
+  }
+  return null;
+}
+
 function parseTripDays(lower: string): number | null {
   const dayMatch = lower.match(/(\d+)\s*[-\s]?\s*(?:day|days)\b/);
   if (dayMatch) return Number(dayMatch[1]);
@@ -67,6 +91,7 @@ export function parseCoPilotQuery(
       tripDays: null,
       maxTotalBudget: null,
       preferredDestinations: [],
+      travelMonth: null,
       filterByVibes: false,
       filterByBudget: false,
       filterByDestinations: false,
@@ -84,6 +109,7 @@ export function parseCoPilotQuery(
   let nextBudget = currentContext.budgetTier;
   let nextTripDays = currentContext.tripDays ?? null;
   let nextMaxTotalBudget = currentContext.maxTotalBudget ?? null;
+  let nextTravelMonth = currentContext.travelMonth ?? null;
   let nextFilterByVibes = Boolean(currentContext.filterByVibes);
   let nextFilterByBudget = Boolean(currentContext.filterByBudget);
   let nextFilterByDestinations = Boolean(currentContext.filterByDestinations);
@@ -134,6 +160,13 @@ export function parseCoPilotQuery(
     understoodNotes.push(`${tripDays}-day trip`);
   }
   const nights = nextTripDays ? Math.max(1, nextTripDays - 1) : 2;
+
+  const parsedMonth = parseTravelMonth(query);
+  if (parsedMonth) {
+    nextTravelMonth = parsedMonth.month;
+    understoodNotes.push(`travel in ${parsedMonth.name}`);
+    changes.push(`seasonal fit for ${parsedMonth.name}`);
+  }
 
   // Hard family safety constraints (strictly tighten only)
   if (
@@ -278,6 +311,7 @@ export function parseCoPilotQuery(
     preferredDestinations: nextPreferredDestinations,
     tripDays: nextTripDays,
     maxTotalBudget: nextMaxTotalBudget,
+    travelMonth: nextTravelMonth,
     filterByVibes: nextFilterByVibes,
     filterByBudget: nextFilterByBudget,
     filterByDestinations: nextFilterByDestinations,

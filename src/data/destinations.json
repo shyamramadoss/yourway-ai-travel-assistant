@@ -29,6 +29,15 @@
       "bookingComUrl": "https://www.booking.com",
       "airbnbUrl": "https://www.airbnb.co.in",
       "whatsappNumber": "919800000001"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Flat highway access; verify safari/backwater timings during peak monsoon (Jun-Sep).",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast & forest advisories)"
     }
   },
   {
@@ -60,6 +69,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "whatsappNumber": "919800000002"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Flat highway access; verify safari/backwater timings during peak monsoon (Jun-Sep).",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast & forest advisories)"
     }
   },
   {
@@ -91,6 +109,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "airbnbUrl": "https://www.airbnb.co.in"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Flat highway access; warm afternoons typical in Mar-May.",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast)"
     }
   },
   {
@@ -123,6 +150,15 @@
       "bookingComUrl": "https://www.booking.com",
       "airbnbUrl": "https://www.airbnb.co.in",
       "whatsappNumber": "919800000004"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Year-round flat expressway access; warmer daytime temperatures in Mar-May.",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast)"
     }
   },
   {
@@ -154,6 +190,15 @@
     "outboundLinks": {
       "airbnbUrl": "https://www.airbnb.co.in",
       "whatsappNumber": "919800000005"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Year-round flat expressway access; warmer daytime temperatures in Mar-May.",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast)"
     }
   },
   {
@@ -185,6 +230,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "airbnbUrl": "https://www.airbnb.co.in"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "caution",
+      "seasonalAccessibilityNotes": "Coromandel coast sees Northeast monsoon in Oct-Dec; Mar-Jun can be hot and humid.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD coastal forecast)"
     }
   },
   {
@@ -216,6 +270,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "whatsappNumber": "919800000007"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "caution",
+      "seasonalAccessibilityNotes": "Coromandel coast sees Northeast monsoon in Oct-Dec; Mar-Jun can be hot and humid.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD coastal forecast)"
     }
   },
   {
@@ -247,6 +310,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "whatsappNumber": "919800000008"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "caution",
+      "summerSuitability": "ideal",
+      "seasonalAccessibilityNotes": "Lower-elevation Kushalnagar avoids steep Madikeri ghats; check SW monsoon advisories in Jun-Sep.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD & Kodagu road advisories)"
     }
   },
   {
@@ -278,6 +350,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "airbnbUrl": "https://www.airbnb.co.in"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "avoid",
+      "summerSuitability": "ideal",
+      "seasonalAccessibilityNotes": "Heavy ghats and unpaved last mile; Western Ghats SW monsoon (Jun-Sep) increases fog and slippery road risk.",
+      "seasonalRiskLevel": "high",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD & Kodagu road advisories)"
     }
   },
   {
@@ -309,6 +390,15 @@
     "outboundLinks": {
       "whatsappNumber": "919800000010",
       "airbnbUrl": "https://www.airbnb.co.in"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [9, 10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "caution",
+      "summerSuitability": "ideal",
+      "seasonalAccessibilityNotes": "Lower-elevation coffee belt; check SW monsoon rainfall advisories in Jun-Aug.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD & district road advisories)"
     }
   },
   {
@@ -339,6 +429,15 @@
     },
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "avoid",
+      "summerSuitability": "ideal",
+      "seasonalAccessibilityNotes": "Peak-side heavy ghats and unpaved stretch; SW monsoon (Jun-Sep) brings low visibility and wet mountain roads.",
+      "seasonalRiskLevel": "high",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD & district road advisories)"
     }
   },
   {
@@ -370,6 +469,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "whatsappNumber": "919800000012"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "caution",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Western Ghats SW monsoon (Jun-Sep) brings heavy rainfall; verify Wayanad district advisories before travel.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD & Kerala district advisories)"
     }
   },
   {
@@ -401,6 +509,15 @@
     "outboundLinks": {
       "airbnbUrl": "https://www.airbnb.co.in",
       "whatsappNumber": "919800000013"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Situated on Hassan plains before the ghat climb; flat NH75 access.",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast)"
     }
   },
   {
@@ -432,6 +549,15 @@
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com",
       "whatsappNumber": "919800000014"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [1, 2, 3],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "caution",
+      "seasonalAccessibilityNotes": "Coromandel coast sees Northeast monsoon in Oct-Dec; Mar-Jun can be hot and humid.",
+      "seasonalRiskLevel": "moderate",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD coastal forecast)"
     }
   },
   {
@@ -462,6 +588,15 @@
     },
     "outboundLinks": {
       "bookingComUrl": "https://www.booking.com"
+    },
+    "seasonal": {
+      "bestVisitingMonths": [10, 11, 12, 1, 2],
+      "monsoonSuitability": "moderate",
+      "summerSuitability": "moderate",
+      "seasonalAccessibilityNotes": "Flat highway access; verify safari timings during peak monsoon (Jun-Sep).",
+      "seasonalRiskLevel": "low",
+      "seasonalDataVerified": false,
+      "seasonalSource": "Regional climate pattern (verify live IMD forecast & forest advisories)"
     }
   }
 ]

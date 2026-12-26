@@ -8,6 +8,111 @@ export interface RankedStay {
   stay: DestinationCard;
   score: number;
   whyItFitsBadge: string;
+  seasonalNote?: string | null;
+  seasonalWarning?: boolean;
+}
+
+export interface SeasonalFit {
+  adjustment: number;
+  note: string | null;
+  isWarning: boolean;
+}
+
+const MONTH_LABELS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+function isNortheastMonsoonDestination(destination: string): boolean {
+  const lower = destination.toLowerCase();
+  return lower.includes('pondicherry') || lower.includes('mahabalipuram');
+}
+
+export function evaluateSeasonalFit(
+  stay: DestinationCard,
+  travelMonth?: number | null
+): SeasonalFit {
+  // Never assume a travel month if none is provided
+  if (!travelMonth || travelMonth < 1 || travelMonth > 12) {
+    return { adjustment: 0, note: null, isWarning: false };
+  }
+
+  const seasonal = stay.seasonal;
+  // Never fabricate seasonal facts when metadata is absent
+  if (!seasonal) {
+    return { adjustment: 0, note: null, isWarning: false };
+  }
+
+  const monthName = MONTH_LABELS[travelMonth - 1];
+  const isSummer = travelMonth >= 3 && travelMonth <= 5;
+  const isMonsoon = isNortheastMonsoonDestination(stay.destination)
+    ? travelMonth >= 10 && travelMonth <= 12
+    : travelMonth >= 6 && travelMonth <= 9;
+
+  if (isMonsoon && seasonal.monsoonSuitability !== 'unknown') {
+    if (seasonal.monsoonSuitability === 'avoid') {
+      return {
+        adjustment: -22,
+        note: `Seasonal advisory (${monthName}): heavy monsoon / road risk`,
+        isWarning: true,
+      };
+    }
+    if (seasonal.monsoonSuitability === 'caution') {
+      return {
+        adjustment: -10,
+        note: `Seasonal advisory (${monthName}): monsoon caution`,
+        isWarning: true,
+      };
+    }
+    if (seasonal.monsoonSuitability === 'ideal') {
+      return {
+        adjustment: 8,
+        note: `Good in ${monthName}`,
+        isWarning: false,
+      };
+    }
+  }
+
+  if (isSummer && seasonal.summerSuitability !== 'unknown') {
+    if (seasonal.summerSuitability === 'avoid') {
+      return {
+        adjustment: -16,
+        note: `Seasonal advisory (${monthName}): peak heat`,
+        isWarning: true,
+      };
+    }
+    if (seasonal.summerSuitability === 'caution') {
+      return {
+        adjustment: -8,
+        note: `Seasonal advisory (${monthName}): hot & humid`,
+        isWarning: true,
+      };
+    }
+    if (seasonal.summerSuitability === 'ideal') {
+      return {
+        adjustment: 10,
+        note: `Ideal in ${monthName}`,
+        isWarning: false,
+      };
+    }
+  }
+
+  if (
+    Array.isArray(seasonal.bestVisitingMonths) &&
+    seasonal.bestVisitingMonths.includes(travelMonth)
+  ) {
+    return {
+      adjustment: 12,
+      note: `Peak season in ${monthName}`,
+      isWarning: false,
+    };
+  }
+
+  return { adjustment: 0, note: null, isWarning: false };
+}
+
+function clampWeight(value: number, max = 10): number {
+  return Math.max(-max, Math.min(max, value));
 }
 
 export interface FilterResult {
@@ -93,7 +198,10 @@ export function buildWhyItFitsBadge(
     parts.push('Separate veg kitchen');
   }
 
-  if (context.tripDays && context.tripDays > 1 && parts.length < 4) {
+  const seasonalFit = evaluateSeasonalFit(stay, context.travelMonth);
+  if (seasonalFit.note && parts.length < 4) {
+    parts.push(seasonalFit.note);
+  } else if (context.tripDays && context.tripDays > 1 && parts.length < 4) {
     const nightly = parseNightlyEstimate(stay.nightlyEstimate);
     if (nightly) {
       const nights = Math.max(1, context.tripDays - 1);
@@ -124,6 +232,8 @@ export function filterAndRankStays(
     filterByVibes = false,
     filterByBudget = false,
     filterByDestinations = false,
+    travelMonth = null,
+    preferenceProfile,
   } = context;
 
   const nights = tripDays ? Math.max(1, tripDays - 1) : 2;
@@ -197,8 +307,9 @@ export function filterAndRankStays(
       score += matchingGroups * 5;
 
       // Positive feedback & destination preference boosts (never bypasses hard filters)
+      // Keep direct liked-stay boost modest to avoid repeatedly pinning the same stay.
       if (likedIds.includes(stay.id)) {
-        score += 12;
+        score += 6;
       }
       if (
         preferredDestinations.some((dest) =>
@@ -208,9 +319,38 @@ export function filterAndRankStays(
         score += 16;
       }
 
+      // Learned preference profile (soft, clamped, subordinate to current explicit intent)
+      if (preferenceProfile) {
+        // Only apply learned vibe weights when the user hasn't explicitly filtered by new vibes
+        if (!filterByVibes && preferenceProfile.vibeWeights) {
+          const learnedVibeBoost = stay.vibes.reduce(
+            (sum, v) => sum + (preferenceProfile.vibeWeights[v] ?? 0),
+            0
+          );
+          score += clampWeight(learnedVibeBoost * 1.5, 9);
+        }
+
+        // Only apply learned budget weight when user hasn't explicitly set a budget filter
+        if (!filterByBudget && !budgetTier && preferenceProfile.budgetWeights) {
+          const learnedBudget = preferenceProfile.budgetWeights[stay.priceTier] ?? 0;
+          score += clampWeight(learnedBudget * 1.5, 6);
+        }
+
+        // Only apply learned destination weight when user hasn't requested specific destinations
+        if (!filterByDestinations && preferenceProfile.destinationWeights) {
+          const learnedDest = preferenceProfile.destinationWeights[stay.destination] ?? 0;
+          score += clampWeight(learnedDest * 1.5, 6);
+        }
+      }
+
+      // Seasonal suitability adjustment (never bypasses hard safety dealbreakers)
+      const seasonalFit = evaluateSeasonalFit(stay, travelMonth);
+      score += seasonalFit.adjustment;
+
       // Shorter drive bonus if user marked anything "Too far"
-      if (stay.driveTimeHours < maxTooFarDrive) {
-        score += Math.max(0, (7 - stay.driveTimeHours) * 2.5);
+      const effectiveTooFarCount = preferenceProfile?.tooFarCount ?? tooFarIds.length;
+      if (stay.driveTimeHours < maxTooFarDrive || effectiveTooFarCount > 0) {
+        score += Math.max(0, (7 - stay.driveTimeHours) * (effectiveTooFarCount > 0 ? 2.5 : 0));
       }
 
       // Slight preference for fenced pool + paved road
@@ -221,6 +361,8 @@ export function filterAndRankStays(
         stay,
         score,
         whyItFitsBadge: buildWhyItFitsBadge(stay, context),
+        seasonalNote: seasonalFit.note,
+        seasonalWarning: seasonalFit.isWarning,
       };
     })
     .sort((a, b) => b.score - a.score);

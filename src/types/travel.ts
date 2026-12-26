@@ -37,6 +37,33 @@ export interface OutboundLinks {
   whatsappNumber?: string;
 }
 
+export type SeasonSuitability =
+  | 'ideal'
+  | 'moderate'
+  | 'caution'
+  | 'avoid'
+  | 'unknown';
+
+export type SeasonalRiskLevel = 'low' | 'moderate' | 'high' | 'unknown';
+
+export interface SeasonalInfo {
+  bestVisitingMonths: number[] | null;
+  monsoonSuitability: SeasonSuitability;
+  summerSuitability: SeasonSuitability;
+  seasonalAccessibilityNotes: string | null;
+  seasonalRiskLevel: SeasonalRiskLevel;
+  seasonalDataVerified: boolean;
+  seasonalSource: string | null;
+}
+
+export interface PreferenceProfile {
+  vibeWeights: Partial<Record<Vibe, number>>;
+  budgetWeights: Partial<Record<BudgetTier, number>>;
+  destinationWeights: Record<string, number>;
+  tooFarCount: number;
+  lastUpdated: string | null;
+}
+
 export interface DestinationCard {
   id: string;
   name: string;
@@ -52,6 +79,7 @@ export interface DestinationCard {
   suitability: Suitability;
   verification: VerificationMeta;
   outboundLinks: OutboundLinks;
+  seasonal?: SeasonalInfo;
 }
 
 export interface Dealbreakers {
@@ -85,8 +113,18 @@ export interface FamilyContextState {
   filterByBudget?: boolean;
   filterByDestinations?: boolean;
   lastIntentSummary?: string | null;
+  travelMonth?: number | null;
+  preferenceProfile?: PreferenceProfile;
   copilotHistory: CoPilotMessage[];
 }
+
+export const INITIAL_PREFERENCE_PROFILE: PreferenceProfile = {
+  vibeWeights: {},
+  budgetWeights: {},
+  destinationWeights: {},
+  tooFarCount: 0,
+  lastUpdated: null,
+};
 
 export const INITIAL_FAMILY_CONTEXT: FamilyContextState = {
   hasCompletedQuiz: false,
@@ -111,5 +149,7 @@ export const INITIAL_FAMILY_CONTEXT: FamilyContextState = {
   filterByBudget: false,
   filterByDestinations: false,
   lastIntentSummary: null,
+  travelMonth: null,
+  preferenceProfile: INITIAL_PREFERENCE_PROFILE,
   copilotHistory: [],
 };

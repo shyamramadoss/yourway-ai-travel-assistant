@@ -5,13 +5,97 @@ import {
   BudgetTier,
   CoPilotMessage,
   Dealbreakers,
+  DestinationCard,
   FamilyContextState,
   HouseholdGroup,
   INITIAL_FAMILY_CONTEXT,
+  INITIAL_PREFERENCE_PROFILE,
+  PreferenceProfile,
   Vibe,
 } from '@/types/travel';
+import destinationsData from '@/data/destinations.json';
+
+const ALL_STAYS = destinationsData as DestinationCard[];
+const STAY_BY_ID = new Map(ALL_STAYS.map((s) => [s.id, s]));
 
 const STORAGE_KEY = 'family_feasibility_context_v1';
+
+function clampWeight(n: number): number {
+  return Math.max(-5, Math.min(5, Math.round(n * 10) / 10));
+}
+
+function adjustProfileForStay(
+  current: PreferenceProfile | undefined,
+  stayId: string,
+  delta: number,
+  options?: { tooFar?: boolean }
+): PreferenceProfile {
+  const base: PreferenceProfile = {
+    vibeWeights: { ...(current?.vibeWeights ?? {}) },
+    budgetWeights: { ...(current?.budgetWeights ?? {}) },
+    destinationWeights: { ...(current?.destinationWeights ?? {}) },
+    tooFarCount: current?.tooFarCount ?? 0,
+    lastUpdated: new Date().toISOString(),
+  };
+
+  const stay = STAY_BY_ID.get(stayId);
+  if (stay) {
+    for (const vibe of stay.vibes) {
+      base.vibeWeights[vibe] = clampWeight((base.vibeWeights[vibe] ?? 0) + delta);
+    }
+    base.budgetWeights[stay.priceTier] = clampWeight(
+      (base.budgetWeights[stay.priceTier] ?? 0) + delta
+    );
+    base.destinationWeights[stay.destination] = clampWeight(
+      (base.destinationWeights[stay.destination] ?? 0) + delta
+    );
+  }
+
+  if (options?.tooFar) {
+    base.tooFarCount = base.tooFarCount + 1;
+  }
+
+  return base;
+}
+
+function sanitizePreferenceProfile(raw: unknown): PreferenceProfile {
+  if (!raw || typeof raw !== 'object') return INITIAL_PREFERENCE_PROFILE;
+  const obj = raw as Record<string, unknown>;
+  const vibeWeights: Partial<Record<Vibe, number>> = {};
+  if (obj.vibeWeights && typeof obj.vibeWeights === 'object') {
+    for (const [k, v] of Object.entries(obj.vibeWeights as Record<string, unknown>)) {
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        vibeWeights[k as Vibe] = clampWeight(v);
+      }
+    }
+  }
+  const budgetWeights: Partial<Record<BudgetTier, number>> = {};
+  if (obj.budgetWeights && typeof obj.budgetWeights === 'object') {
+    for (const [k, v] of Object.entries(obj.budgetWeights as Record<string, unknown>)) {
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        budgetWeights[k as BudgetTier] = clampWeight(v);
+      }
+    }
+  }
+  const destinationWeights: Record<string, number> = {};
+  if (obj.destinationWeights && typeof obj.destinationWeights === 'object') {
+    for (const [k, v] of Object.entries(obj.destinationWeights as Record<string, unknown>)) {
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        destinationWeights[k] = clampWeight(v);
+      }
+    }
+  }
+  return {
+    vibeWeights,
+    budgetWeights,
+    destinationWeights,
+    tooFarCount:
+      typeof obj.tooFarCount === 'number' && Number.isFinite(obj.tooFarCount) && obj.tooFarCount >= 0
+        ? Math.floor(obj.tooFarCount)
+        : 0,
+    lastUpdated: typeof obj.lastUpdated === 'string' ? obj.lastUpdated : null,
+  };
+}
 
 type Action =
   | { type: 'HYDRATE'; payload: FamilyContextState }
@@ -27,7 +111,8 @@ type Action =
   | { type: 'MARK_TOO_FAR'; payload: string }
   | { type: 'APPLY_COPILOT'; payload: { context: FamilyContextState; userText: string; assistantText: string } }
   | { type: 'RELAX_CONSTRAINT'; payload: 'drive' | 'ghats' | 'pool' | 'stairs' | 'veg' | 'vibes' | 'budget' | 'destinations' }
-  | { type: 'CLEAR_AI_FILTERS' };
+  | { type: 'CLEAR_AI_FILTERS' }
+  | { type: 'RESET_PREFERENCES' };
 
 function reducer(state: FamilyContextState, action: Action): FamilyContextState {
   switch (action.type) {
@@ -69,6 +154,11 @@ function reducer(state: FamilyContextState, action: Action): FamilyContextState 
         savedIds: exists
           ? state.savedIds.filter((id) => id !== action.payload)
           : [...state.savedIds, action.payload],
+        preferenceProfile: adjustProfileForStay(
+          state.preferenceProfile,
+          action.payload,
+          exists ? -0.5 : 1.5
+        ),
       };
     }
     case 'TOGGLE_LIKE': {
@@ -79,6 +169,11 @@ function reducer(state: FamilyContextState, action: Action): FamilyContextState 
           ? state.likedIds.filter((id) => id !== action.payload)
           : [...state.likedIds, action.payload],
         rejectedIds: state.rejectedIds.filter((id) => id !== action.payload),
+        preferenceProfile: adjustProfileForStay(
+          state.preferenceProfile,
+          action.payload,
+          exists ? -0.5 : 1.0
+        ),
       };
     }
     case 'REJECT_STAY':
@@ -89,6 +184,11 @@ function reducer(state: FamilyContextState, action: Action): FamilyContextState 
           : [...state.rejectedIds, action.payload],
         savedIds: state.savedIds.filter((id) => id !== action.payload),
         likedIds: state.likedIds.filter((id) => id !== action.payload),
+        preferenceProfile: adjustProfileForStay(
+          state.preferenceProfile,
+          action.payload,
+          -1.5
+        ),
       };
     case 'MARK_TOO_FAR':
       return {
@@ -97,6 +197,12 @@ function reducer(state: FamilyContextState, action: Action): FamilyContextState 
           ? state.tooFarIds
           : [...state.tooFarIds, action.payload],
         savedIds: state.savedIds.filter((id) => id !== action.payload),
+        preferenceProfile: adjustProfileForStay(
+          state.preferenceProfile,
+          action.payload,
+          -0.5,
+          { tooFar: true }
+        ),
       };
     case 'APPLY_COPILOT': {
       const newMessages: CoPilotMessage[] = [
@@ -135,10 +241,16 @@ function reducer(state: FamilyContextState, action: Action): FamilyContextState 
         tripDays: null,
         maxTotalBudget: null,
         preferredDestinations: [],
+        travelMonth: null,
         filterByVibes: false,
         filterByBudget: false,
         filterByDestinations: false,
         lastIntentSummary: null,
+      };
+    case 'RESET_PREFERENCES':
+      return {
+        ...state,
+        preferenceProfile: INITIAL_PREFERENCE_PROFILE,
       };
     default:
       return state;
@@ -162,26 +274,59 @@ export function FamilyProvider({ children }: { children: React.ReactNode }) {
         localStorage.getItem(STORAGE_KEY) ||
         sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as Partial<FamilyContextState>;
-        dispatch({
-          type: 'HYDRATE',
-          payload: {
-            ...INITIAL_FAMILY_CONTEXT,
-            ...parsed,
-            dealbreakers: {
-              ...INITIAL_FAMILY_CONTEXT.dealbreakers,
-              ...(parsed.dealbreakers ?? {}),
+        const parsedRaw = JSON.parse(raw) as unknown;
+        if (parsedRaw && typeof parsedRaw === 'object' && !Array.isArray(parsedRaw)) {
+          const parsed = parsedRaw as Partial<FamilyContextState>;
+          const safeMonth =
+            typeof parsed.travelMonth === 'number' &&
+            Number.isInteger(parsed.travelMonth) &&
+            parsed.travelMonth >= 1 &&
+            parsed.travelMonth <= 12
+              ? parsed.travelMonth
+              : null;
+          dispatch({
+            type: 'HYDRATE',
+            payload: {
+              ...INITIAL_FAMILY_CONTEXT,
+              ...parsed,
+              dealbreakers: {
+                ...INITIAL_FAMILY_CONTEXT.dealbreakers,
+                ...(parsed.dealbreakers && typeof parsed.dealbreakers === 'object'
+                  ? parsed.dealbreakers
+                  : {}),
+              },
+              householdGroups: Array.isArray(parsed.householdGroups)
+                ? parsed.householdGroups
+                : [],
+              vibes: Array.isArray(parsed.vibes) ? parsed.vibes : [],
+              savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
+              likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
+              rejectedIds: Array.isArray(parsed.rejectedIds) ? parsed.rejectedIds : [],
+              tooFarIds: Array.isArray(parsed.tooFarIds) ? parsed.tooFarIds : [],
+              preferredDestinations: Array.isArray(parsed.preferredDestinations)
+                ? parsed.preferredDestinations
+                : [],
+              copilotHistory: Array.isArray(parsed.copilotHistory)
+                ? parsed.copilotHistory
+                : [],
+              tripDays:
+                typeof parsed.tripDays === 'number' && Number.isFinite(parsed.tripDays)
+                  ? parsed.tripDays
+                  : null,
+              maxTotalBudget:
+                typeof parsed.maxTotalBudget === 'number' && Number.isFinite(parsed.maxTotalBudget)
+                  ? parsed.maxTotalBudget
+                  : null,
+              travelMonth: safeMonth,
+              preferenceProfile: sanitizePreferenceProfile(parsed.preferenceProfile),
+              filterByVibes: Boolean(parsed.filterByVibes),
+              filterByBudget: Boolean(parsed.filterByBudget),
+              filterByDestinations: Boolean(parsed.filterByDestinations),
+              lastIntentSummary:
+                typeof parsed.lastIntentSummary === 'string' ? parsed.lastIntentSummary : null,
             },
-            likedIds: parsed.likedIds ?? [],
-            preferredDestinations: parsed.preferredDestinations ?? [],
-            tripDays: parsed.tripDays ?? null,
-            maxTotalBudget: parsed.maxTotalBudget ?? null,
-            filterByVibes: Boolean(parsed.filterByVibes),
-            filterByBudget: Boolean(parsed.filterByBudget),
-            filterByDestinations: Boolean(parsed.filterByDestinations),
-            lastIntentSummary: parsed.lastIntentSummary ?? null,
-          },
-        });
+          });
+        }
       }
     } catch {
       // ignore storage errors

@@ -35,6 +35,7 @@ interface ParsedIntent {
   budgetTier?: BudgetTier | null;
   tripDays?: number | null;
   maxTotalBudget?: number | null;
+  travelMonth?: number | null;
   householdGroups?: HouseholdGroup[];
   preferredDestinations?: string[];
   clearSoftFilters?: boolean;
@@ -91,6 +92,14 @@ function sanitizeIntent(raw: unknown, current: FamilyContextState): ParsedIntent
       ? Math.round(obj.maxTotalBudget)
       : undefined;
 
+  const travelMonth =
+    typeof obj.travelMonth === 'number' &&
+    Number.isInteger(obj.travelMonth) &&
+    obj.travelMonth >= 1 &&
+    obj.travelMonth <= 12
+      ? obj.travelMonth
+      : undefined;
+
   const householdGroups = Array.isArray(obj.householdGroups)
     ? obj.householdGroups.filter(
         (g): g is HouseholdGroup =>
@@ -123,6 +132,7 @@ function sanitizeIntent(raw: unknown, current: FamilyContextState): ParsedIntent
     budgetTier,
     tripDays,
     maxTotalBudget,
+    travelMonth,
     householdGroups:
       householdGroups && householdGroups.length > 0 ? householdGroups : undefined,
     preferredDestinations:
@@ -176,6 +186,7 @@ export async function POST(req: NextRequest) {
     '  "budgetTier"?: "budget" | "mid" | "premium",',
     '  "tripDays"?: number,',
     '  "maxTotalBudget"?: number,',
+    '  "travelMonth"?: number, // 1-12 if user specifies a month; omit if not mentioned',
     '  "householdGroups"?: Array<"toddlers" | "kids" | "teens" | "elders">,',
     '  "preferredDestinations"?: string[],',
     '  "clearSoftFilters"?: boolean,',
@@ -187,6 +198,7 @@ export async function POST(req: NextRequest) {
     '- Set noGhats=true if the user mentions avoiding ghats, hairpin bends, winding roads, steep hills, motion sickness, or wanting flat highways.',
     '- Set replaceVibes=true when the user asks to switch/focus on a specific new vibe (e.g. "calm beach instead", "surrounded by nature").',
     '- Extract tripDays (e.g. 3 for "3-day trip") and maxTotalBudget in INR (e.g. 15000 for "within ₹15,000").',
+    '- Extract travelMonth (1=Jan ... 12=Dec) ONLY when explicitly mentioned; never assume a month.',
     '- Set clearSoftFilters=true only when user explicitly asks to clear/reset filters or show all stays.',
     '- Include a concise moodIntent summary (e.g. "Burned out • peaceful 3-day nature family trip").',
     '- Only use destination names from the provided Available verified destinations list when setting preferredDestinations.',

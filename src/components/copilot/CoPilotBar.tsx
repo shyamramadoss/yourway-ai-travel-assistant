@@ -105,6 +105,7 @@ export function CoPilotBar({ allStays }: CoPilotBarProps) {
               tripDays: null,
               maxTotalBudget: null,
               preferredDestinations: [],
+              travelMonth: null,
               filterByVibes: false,
               filterByBudget: false,
               filterByDestinations: false,
@@ -143,6 +144,10 @@ export function CoPilotBar({ allStays }: CoPilotBarProps) {
               vibes: nextVibes,
               budgetTier: intent.budgetTier ?? state.budgetTier,
               tripDays: intent.tripDays ?? state.tripDays ?? null,
+              travelMonth:
+                intent.travelMonth !== undefined
+                  ? intent.travelMonth
+                  : state.travelMonth ?? null,
               maxTotalBudget:
                 intent.maxTotalBudget !== undefined
                   ? intent.maxTotalBudget
